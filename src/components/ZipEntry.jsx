@@ -77,6 +77,29 @@ export default function ZipEntry({ onSubmit, error }) {
           </div>
         </div>
       </div>
+
+      <div className="mt-10 max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-stone-200 p-6">
+        <h3
+          className="text-lg text-stone-700 mb-3"
+          style={{ fontFamily: "'DM Serif Display', serif" }}
+        >
+          Why I built this
+        </h3>
+        <p className="text-sm text-stone-500 leading-relaxed">
+          Last spring I moved from Miami to Ohio and confidently planted tomatoes in March. They died immediately. Then I planted lettuce in July. It bolted almost immediately. I killed $80 worth of seedlings before I realized the problem wasn't my thumb — it was my timing.
+        </p>
+        <p className="text-sm text-stone-500 leading-relaxed mt-3">
+          SeedCal is free and always will be. If it saves you from my mistakes,{' '}
+          <a
+            href="https://ko-fi.com/seedcal"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-amber-600 hover:text-amber-700 underline decoration-amber-300"
+          >
+            a coffee would make my day
+          </a>.
+        </p>
+      </div>
     </div>
   )
 }
