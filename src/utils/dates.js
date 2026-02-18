@@ -35,8 +35,13 @@ export function getPlantDates(plant, frostData) {
     dates.push({ action: 'directSow', date: d })
   }
 
-  // Filter out dates that are before January of current year or after December
-  return dates.filter(d => {
-    return d.date.getFullYear() === year
-  }).sort((a, b) => a.date - b.date)
+  // Clamp dates to current year (for frost-free zones where dates spill into prev year)
+  const jan1 = new Date(year, 0, 1)
+  const dec31 = new Date(year, 11, 31)
+  return dates
+    .map(d => ({
+      ...d,
+      date: d.date < jan1 ? jan1 : d.date > dec31 ? dec31 : d.date,
+    }))
+    .sort((a, b) => a.date - b.date)
 }
