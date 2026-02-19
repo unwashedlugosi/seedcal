@@ -6,6 +6,7 @@ import ZipEntry from './components/ZipEntry'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import PlantList from './components/PlantList'
+import Suggestions from './components/Suggestions'
 
 function App() {
   const [zip, setZip] = useState('')
@@ -97,6 +98,7 @@ function App() {
 
             <Calendar plants={filteredPlants} frostData={frostData} />
             <PlantList plants={filteredPlants} frostData={frostData} />
+            <Suggestions zip={zip} />
           </div>
         )}
       </main>
